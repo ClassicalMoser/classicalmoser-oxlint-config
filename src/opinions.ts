@@ -70,6 +70,9 @@ export const opinions: Record<string, 'off'> = {
   'sort-imports': 'off',
   // Function declarations vs expressions have real TS semantic differences.
   'func-style': 'off',
+  // Sensible for `var` (hoisted, readable before assignment). We do not use `var`.
+  // For `let`, declare-then-assign is normal and TS already errors on a read before assignment.
+  'init-declarations': 'off',
   // Explicit `: boolean = false` is clearer than relying on inference.
   'typescript/no-inferrable-types': 'off',
   // Libraries and apps here target Node/NPM-compatible runtimes.
