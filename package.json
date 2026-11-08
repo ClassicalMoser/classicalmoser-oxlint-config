@@ -4,6 +4,9 @@
   "description": "Shared strict oxlint standard for ClassicalMoser projects",
   "license": "ISC",
   "author": "ClassicalMoser",
+  "files": [
+    "src"
+  ],
   "type": "module",
   "types": "./src/index.ts",
   "exports": {
