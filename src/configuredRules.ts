@@ -65,6 +65,15 @@ export const configuredRules: Record<string, unknown> = {
     },
   ],
 
+  // Flag useless `undefined` in returns/defaults, but allow explicit
+  // `undefined` arguments (e.g. `foo(undefined, bar)`).
+  'unicorn/no-useless-undefined': [
+    'error',
+    {
+      checkArguments: false,
+    },
+  ],
+
   // Require `typeof x === "string"` (literal), not `typeof x === someType`.
   // Also catches the classic `typeof x === undefined` (value) bug.
   'valid-typeof': [
