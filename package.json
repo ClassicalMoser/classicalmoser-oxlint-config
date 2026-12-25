@@ -1,5 +1,5 @@
 {
-  "name": "classicalmoser-oxlint-config",
+  "name": "@classicalmoser/oxlint-config",
   "version": "0.0.1",
   "description": "Shared strict oxlint standard for ClassicalMoser projects",
   "license": "ISC",
@@ -24,7 +24,8 @@
         "types": "./dist/oxfmt.d.ts",
         "default": "./dist/oxfmt.js"
       }
-    }
+    },
+    "access": "public"
   },
   "scripts": {
     "lint": "oxlint --fix",
