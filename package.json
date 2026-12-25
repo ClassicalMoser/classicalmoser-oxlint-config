@@ -5,13 +5,26 @@
   "license": "ISC",
   "author": "ClassicalMoser",
   "files": [
-    "src"
+    "dist"
   ],
   "type": "module",
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./oxfmt": "./src/oxfmt.ts"
+  },
+  "publishConfig": {
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./oxfmt": {
+        "types": "./dist/oxfmt.d.ts",
+        "default": "./dist/oxfmt.js"
+      }
+    }
   },
   "scripts": {
     "lint": "oxlint --fix",
@@ -20,10 +33,13 @@
     "format:check": "oxfmt --check .",
     "typecheck": "tsc --noEmit",
     "validate": "pnpm lint && pnpm format && pnpm typecheck",
-    "validate:check": "pnpm lint:check && pnpm format:check && pnpm typecheck"
+    "validate:check": "pnpm lint:check && pnpm format:check && pnpm typecheck",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
   },
   "devDependencies": {
-    "oxfmt": "^0.71.0"
+    "oxfmt": "^0.71.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "eslint-plugin-command": ">=4.0.0",
